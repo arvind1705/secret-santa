@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Bell,
   Gift,
+  Lightbulb,
   Play,
   Snowflake,
   Sparkles,
@@ -10,6 +11,7 @@ import {
   Trees,
 } from 'lucide-react'
 import {
+  activateAudio,
   celesta,
   magicSparkle,
   playJingleFlourish,
@@ -59,7 +61,10 @@ export default function SnowGlobeGame({
     'swirl' | 'ready' | 'playing' | 'repeat' | 'won'
   >('swirl')
   const [lit, setLit] = useState(-1)
+  const [playStep, setPlayStep] = useState(-1)
   const [input, setInput] = useState<number[]>([])
+  const [misses, setMisses] = useState(0)
+  const [showOrder, setShowOrder] = useState(false)
   const [message, setMessage] = useState('')
   const [saving, setSaving] = useState(false)
 
@@ -203,32 +208,42 @@ export default function SnowGlobeGame({
 
   function playCarol() {
     clearTimers()
+    if (soundRef.current) void activateAudio()
     setInput([])
     setMessage('')
     setPhase('playing')
     setLit(-1)
+    setPlayStep(-1)
     melody.forEach((n, i) => {
       timersRef.current.push(
-        window.setTimeout(() => ringLantern(n), 180 + i * 560),
+        window.setTimeout(() => {
+          setPlayStep(i)
+          ringLantern(n)
+        }, 220 + i * 720),
       )
       timersRef.current.push(
-        window.setTimeout(() => setLit(-1), 500 + i * 560),
+        window.setTimeout(() => setLit(-1), 700 + i * 720),
       )
     })
     timersRef.current.push(
-      window.setTimeout(() => setPhase('repeat'), 560 * melody.length + 140),
+      window.setTimeout(() => {
+        setPlayStep(-1)
+        setPhase('repeat')
+      }, 720 * melody.length + 220),
     )
   }
 
   function tapLantern(idx: number) {
     if (phase !== 'repeat') return
     clearTimers()
+    if (soundRef.current) void activateAudio()
     ringLantern(idx)
-    timersRef.current.push(window.setTimeout(() => setLit(-1), 300))
+    timersRef.current.push(window.setTimeout(() => setLit(-1), 320))
     if (melody[input.length] !== idx) {
       setInput([])
+      setMisses((m) => m + 1)
       setPhase('ready')
-      setMessage('Almost! Play the 5-note carol once more.')
+      setMessage('Almost! Play the carol again, or tap Show order for a hint.')
       if (soundRef.current) tone(196, 0.2, 0, 'triangle')
       return
     }
@@ -236,6 +251,7 @@ export default function SnowGlobeGame({
     setInput(next)
     if (next.length === melody.length) {
       setPhase('won')
+      setShowOrder(false)
       energyRef.current = 2.4
       buzz([30, 40, 30, 50, 90])
       if (soundRef.current) {
@@ -336,6 +352,12 @@ export default function SnowGlobeGame({
             </div>
           )}
 
+          {phase === 'playing' && lit >= 0 && playStep >= 0 && (
+            <div className="globe-note-callout" aria-live="polite">
+              {playStep + 1}. {lanterns[lit].name}
+            </div>
+          )}
+
           {phase === 'won' && (
             <div className="globe-tag-win" aria-live="polite">
               ✦ Christmas Carol Unlocked ✦
@@ -384,24 +406,44 @@ export default function SnowGlobeGame({
             <ArrowRight size={17} />
           </button>
         ) : phase !== 'swirl' ? (
-          <button
-            className={phase === 'repeat' ? 'secondary' : 'primary christmas-cta'}
-            disabled={phase === 'playing'}
-            onClick={playCarol}
-          >
-            <Play size={16} />{' '}
-            {phase === 'playing'
-              ? 'Playing carol…'
-              : phase === 'repeat'
-                ? 'Replay carol'
-                : 'Play Christmas Carol'}
-          </button>
+          <>
+            <button
+              className={
+                phase === 'repeat' ? 'secondary' : 'primary christmas-cta'
+              }
+              disabled={phase === 'playing'}
+              onClick={playCarol}
+            >
+              <Play size={16} />{' '}
+              {phase === 'playing'
+                ? 'Playing carol…'
+                : phase === 'repeat'
+                  ? 'Replay carol'
+                  : 'Play Christmas Carol'}
+            </button>
+            {(misses > 0 || phase === 'repeat') && (
+              <button
+                type="button"
+                className="hint-link"
+                onClick={() => setShowOrder((s) => !s)}
+              >
+                <Lightbulb size={15} />
+                {showOrder ? 'Hide order' : 'Show order'}
+              </button>
+            )}
+          </>
         ) : (
           <span className="ritual-counter">
             Swirl the dome or tap Shake to start the blizzard
           </span>
         )}
       </div>
+
+      {showOrder && phase !== 'won' && phase !== 'swirl' && (
+        <p className="globe-order-hint" aria-live="polite">
+          Order: {melody.map((n) => lanterns[n].name).join(' → ')}
+        </p>
+      )}
 
       {message && (
         <p className="puzzle-status" role="status">

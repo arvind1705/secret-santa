@@ -660,6 +660,38 @@ body:has(.remote-page) {
   padding: 4px;
   color: #fff6df;
 }
+.dome-lantern:disabled {
+  opacity: 0.82;
+}
+.dome-lantern.is-lit,
+.dome-lantern.is-lit:disabled {
+  opacity: 1 !important;
+}
+.globe-note-callout {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 4;
+  padding: 5px 14px;
+  border-radius: 99px;
+  background: #fff3c4;
+  color: #3a230b;
+  font: 700 12px var(--mono);
+  letter-spacing: 0.04em;
+  box-shadow: 0 6px 16px #04130faa;
+  pointer-events: none;
+}
+.globe-order-hint {
+  margin: 12px auto 0;
+  text-align: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #f5e6c8;
+  border: 1px dashed #c89d54;
+  color: #5c3314;
+  font: 600 12.5px var(--mono);
+}
 .lantern-orb {
   width: 54px;
   height: 54px;
