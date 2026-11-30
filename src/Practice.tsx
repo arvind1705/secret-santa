@@ -2,7 +2,7 @@ import { useState } from 'react'
 import RemoteRoom from './RemoteRoom'
 import type { RoomView } from './game'
 const sample: RoomView = {
-  code: 'SAMPLE',
+  code: 'DRAFT1',
   phase: 'lobby',
   remote: true,
   host: false,
@@ -10,10 +10,21 @@ const sample: RoomView = {
   crew: [{ id: 'guest', name: 'Guest', alias: 'Guest', role: -1 }],
   done: [],
   held: [],
-  budget: '',
-  date: '',
+  budget: '₹1,500',
+  date: '2026-12-24',
   puzzle: { seed: 19, stage: 'rail' },
 }
+const samplePool = [
+  'Clara',
+  'Arjun',
+  'Maya',
+  'Noah',
+  'Priya',
+  'Liam',
+  'Zoya',
+  'Kabir',
+  'Elena',
+]
 export default function Practice({ sound }: { sound: boolean }) {
   const [room, setRoom] = useState(sample),
     [run, setRun] = useState(0)
@@ -27,9 +38,10 @@ export default function Practice({ sound }: { sound: boolean }) {
       setRoom((r) => ({
         ...r,
         recipient: {
-          name: 'The postmaster',
-          hint: 'A tin of ginger biscuits for the night shift.',
+          name: 'Clara',
+          hint: 'Single-origin coffee beans, vintage vinyls, or a cozy wool scarf.',
         },
+        draftPool: samplePool,
       }))
   }
   return (
@@ -38,7 +50,7 @@ export default function Practice({ sound }: { sound: boolean }) {
       {room.recipient && (
         <div className="practice-exit">
           <a className="secondary" href="/">
-            Back to the post office
+            Back to Secret Santa Draft
           </a>
           <button
             className="hint-link"
@@ -48,7 +60,7 @@ export default function Practice({ sound }: { sound: boolean }) {
               window.scrollTo(0, 0)
             }}
           >
-            Play again
+            Play demo again
           </button>
         </div>
       )}

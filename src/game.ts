@@ -71,6 +71,7 @@ export interface RoomView {
   step?: number
   clue?: string
   recipient?: { name: string; hint: string }
+  draftPool?: string[]
 }
 export const roleName = (role: number) =>
   role % 2 === 0

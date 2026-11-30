@@ -105,6 +105,14 @@ export function gearPositions(seed: number, turns: number[]) {
 export function aligned(seed: number, turns: number[]) {
   return gearPositions(seed, turns).every((n) => n % notches === 0)
 }
+export function solutionGears(seed: number) {
+  const turns: number[] = []
+  for (let i = 0; i < 3; i++)
+    turns.push(
+      ((i ? turns[i - 1] : 0) + 12 - (1 + ((seed >> (i * 2)) % 5))) % notches,
+    )
+  return turns
+}
 
 export function bellMelody(seed: number) {
   const first = seed % 3

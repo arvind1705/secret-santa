@@ -10,6 +10,7 @@ import {
 } from '../src/postPuzzles'
 interface Env {
   ROOMS: DurableObjectNamespace<HeistRoom>
+  ASSETS?: Fetcher
 }
 interface Player extends Crew {
   token: string
@@ -64,13 +65,56 @@ const err = (message: string, status = 400) =>
 const clean = (value: unknown, length: number) =>
   typeof value === 'string' ? value.trim().slice(0, length) : ''
 
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, (ch) =>
+    ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    })[ch]!,
+  )
+
 export default {
   async fetch(request: Request, env: Env) {
-    const path = new URL(request.url).pathname
+    const url = new URL(request.url)
+    const path = url.pathname
+    if (!path.startsWith('/api/') && env.ASSETS) {
+      const assetRes = await env.ASSETS.fetch(request)
+      const contentType = assetRes.headers.get('content-type') || ''
+      if (!contentType.includes('text/html')) return assetRes
+      let html = await assetRes.text()
+      const ogImage = url.origin + '/og-card.jpg'
+      html = html.replaceAll('content="/og-card.jpg"', `content="${ogImage}"`)
+      const guest = clean(url.searchParams.get('for'), 32)
+      if (guest) {
+        const safe = escapeHtml(guest)
+        const title = `🎄 ${safe}, Reveal Your Secret Santa Match!`
+        const desc = `Hey ${safe}! Your Secret Santa draw is ready. Turn your sound ON, light the tree, swirl the snow globe, and find out who you’re gifting this Christmas!`
+        html = html
+          .replace(/<title>[^<]*<\/title>/, `<title>${title} · Under the Tree</title>`)
+          .replaceAll(
+            'content="🎄 Reveal Your Secret Santa Match!"',
+            `content="${title}"`,
+          )
+          .replaceAll(
+            'content="Your Secret Santa draw is ready! Turn your sound ON, light the tree, swirl the snow globe, and reveal who you’re gifting this Christmas."',
+            `content="${desc}"`,
+          )
+      }
+      const headers = new Headers(assetRes.headers)
+      headers.delete('content-length')
+      return new Response(html, {
+        status: assetRes.status,
+        statusText: assetRes.statusText,
+        headers,
+      })
+    }
     if (
       request.method === 'POST' &&
       request.headers.get('Origin') &&
-      request.headers.get('Origin') !== new URL(request.url).origin
+      request.headers.get('Origin') !== url.origin
     )
       return err('Request origin is invalid.', 403)
     if (path === '/api/rooms' && request.method === 'POST') {
@@ -104,7 +148,7 @@ export default {
         const result = await room.create(
           code,
           clean(settings.budget, 40),
-          clean(settings.date, 10),
+          clean(settings.date, 64),
           roster,
         )
         if (result) return Response.json(result)
@@ -199,6 +243,11 @@ export class HeistRoom extends DurableObject<Env> {
             (agent) => agent.id === r.draw[r.players.indexOf(p)],
           )!
           result.recipient = { name: target.name, hint: target.hint }
+          result.draftPool = shuffle(
+            r.players
+              .filter((agent) => agent.id !== p.id)
+              .map((agent) => agent.name),
+          )
         }
       }
       return result

@@ -148,7 +148,15 @@ export default function Play({
         </button>
       </section>
     )
-  if (room.remote) return <RemoteRoom room={room} action={action} sound={sound} />
+  if (room.remote)
+    return (
+      <RemoteRoom
+        room={room}
+        action={action}
+        sound={sound}
+        hostToken={room.host ? pass.token : undefined}
+      />
+    )
   const me = room.crew.find((p) => p.id === room.me),
     job = me && me.role >= 0 ? Math.floor(me.role / 2) : 0,
     partner = me && room.crew.find((p) => p.role === (me.role ^ 1)),

@@ -127,6 +127,11 @@ export default function BellPuzzle({
             <i key={i} className={input.length > i ? 'filled' : ''} />
           ))}
         </div>
+        {phase === 'won' && (
+          <div className="puzzle-clear-ribbon" aria-live="polite">
+            ✦ Bell Tower Stamp Earned ✦
+          </div>
+        )}
         <span className="sr-note" aria-live="assertive" aria-atomic="true">
           {phase === 'playing' && lit >= 0 ? bells[lit].name : ''}
         </span>

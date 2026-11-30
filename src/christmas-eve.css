@@ -1,0 +1,1155 @@
+/* Enchanted Christmas Eve — Multi-Palette Christmas Themes (Santa Red, Pine Eve, Winter Frost) */
+:root,
+:root[data-theme='red'] {
+  --eve-bar: #630c18;
+  --eve-bar-border: #d9aa5d88;
+  --eve-hero-bg:
+    radial-gradient(ellipse at 72% 48%, #ffd16a38, transparent 48%),
+    radial-gradient(ellipse at 18% 82%, #1d6b4730, transparent 52%),
+    linear-gradient(148deg, #750d1b 0%, #a8192b 48%, #5e0b16 100%);
+  --eve-remote-bg:
+    radial-gradient(ellipse at 50% 0%, #cf263b77, transparent 55%),
+    radial-gradient(ellipse at 85% 32%, #f4c66328, transparent 48%),
+    linear-gradient(180deg, #871120 0%, #630c18 65%, #4a0811 100%);
+  --eve-remote-solid: #630c18;
+  --eve-panel-bg: linear-gradient(180deg, #801120cc, #580b16ee);
+  --eve-garland-bg: #7a1220e0;
+  --eve-garland-border: #d48c7c66;
+  --eve-garland-done-bg: #1c6044;
+  --eve-garland-done-border: #89d1b2;
+  --eve-teaser-bg:
+    radial-gradient(ellipse at 82% 30%, #1d684999, transparent 58%),
+    radial-gradient(ellipse at 18% 85%, #d62d42aa, transparent 55%),
+    #6c0e1b;
+  --eve-eyebrow-bg: #5a0a15cc;
+  --eve-secondary-bg: #5a0a15bb;
+  --eve-secondary-hover: #7d1322;
+  --eve-chip-bg: #580a14dd;
+  --eve-hero-cta-bg: linear-gradient(135deg, #fbe8b7 0%, #e5b75f 100%);
+  --eve-hero-cta-hover: linear-gradient(135deg, #fff3d2 0%, #f1c773 100%);
+  --eve-hero-cta-color: #4f0b14;
+  --eve-hero-cta-border: #fff0c6;
+  --eve-pine: #0b221b;
+  --eve-spruce: #13362a;
+  --eve-ruby: #c2283c;
+  --eve-ruby-deep: #8b1b2b;
+  --eve-gold: #f5cd79;
+  --eve-gold-soft: #ffe8b0;
+}
+
+:root[data-theme='pine'] {
+  --eve-bar: #081914;
+  --eve-bar-border: #8f6e3f88;
+  --eve-hero-bg:
+    radial-gradient(ellipse at 72% 48%, #f2b44f2e, transparent 48%),
+    radial-gradient(ellipse at 20% 82%, #c2283c26, transparent 52%),
+    linear-gradient(155deg, #091d17 0%, #103227 52%, #0c231c 100%);
+  --eve-remote-bg:
+    radial-gradient(ellipse at 50% 0%, #1e564266, transparent 54%),
+    radial-gradient(ellipse at 85% 32%, #a825382e, transparent 48%),
+    linear-gradient(180deg, #0c261e 0%, #091d17 65%, #071612 100%);
+  --eve-remote-solid: #091d17;
+  --eve-panel-bg: linear-gradient(180deg, #103227cc, #0a2019ee);
+  --eve-garland-bg: #103026dd;
+  --eve-garland-border: #355d4e;
+  --eve-garland-done-bg: #1d4e3d;
+  --eve-garland-done-border: #77b599;
+  --eve-teaser-bg:
+    radial-gradient(ellipse at 82% 30%, #7d1b2b99, transparent 58%),
+    radial-gradient(ellipse at 18% 85%, #1d574299, transparent 55%),
+    #0b211a;
+  --eve-eyebrow-bg: #143934aa;
+  --eve-secondary-bg: #10322ec2;
+  --eve-secondary-hover: #1d4942;
+  --eve-chip-bg: #173f33dd;
+  --eve-hero-cta-bg: linear-gradient(135deg, #d73549 0%, #a51e31 100%);
+  --eve-hero-cta-hover: linear-gradient(135deg, #e54055 0%, #ba2439 100%);
+  --eve-hero-cta-color: #fff8ea;
+  --eve-hero-cta-border: #f2c879;
+}
+
+:root[data-theme='frost'] {
+  --eve-bar: #0a1b30;
+  --eve-bar-border: #86b6e066;
+  --eve-hero-bg:
+    radial-gradient(ellipse at 72% 45%, #8ad4ff38, transparent 48%),
+    radial-gradient(ellipse at 20% 84%, #c72b4530, transparent 50%),
+    linear-gradient(150deg, #0b1f38 0%, #153c66 50%, #0d2746 100%);
+  --eve-remote-bg:
+    radial-gradient(ellipse at 50% 0%, #27649e66, transparent 55%),
+    radial-gradient(ellipse at 85% 32%, #8ad4ff28, transparent 48%),
+    linear-gradient(180deg, #102e52 0%, #0b203a 65%, #08172b 100%);
+  --eve-remote-solid: #0b203a;
+  --eve-panel-bg: linear-gradient(180deg, #13355dcc, #0b223dee);
+  --eve-garland-bg: #123359e0;
+  --eve-garland-border: #6ba0d166;
+  --eve-garland-done-bg: #1d5c5a;
+  --eve-garland-done-border: #8fe3d5;
+  --eve-teaser-bg:
+    radial-gradient(ellipse at 82% 30%, #26649eaa, transparent 58%),
+    radial-gradient(ellipse at 18% 85%, #a8233a88, transparent 55%),
+    #0b203a;
+  --eve-eyebrow-bg: #13375ecc;
+  --eve-secondary-bg: #123357c8;
+  --eve-secondary-hover: #1d4a7a;
+  --eve-chip-bg: #12345add;
+  --eve-hero-cta-bg: linear-gradient(135deg, #d73549 0%, #a51e31 100%);
+  --eve-hero-cta-hover: linear-gradient(135deg, #e54055 0%, #ba2439 100%);
+  --eve-hero-cta-color: #fff8ea;
+  --eve-hero-cta-border: #f2c879;
+}
+
+header,
+footer {
+  background: var(--eve-bar);
+  border-color: var(--eve-bar-border);
+  transition: background 0.35s ease;
+}
+header {
+  border-top: 3px solid #e3b766;
+}
+
+/* ── Live Christmas Theme Switcher in Header ───────────────────────────── */
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 99px;
+  background: #00000033;
+  border: 1px solid #ffffff26;
+}
+.theme-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  border: 0;
+  background: transparent;
+  color: #f4ead6cc;
+  font: 600 11.5px 'DM Sans', sans-serif;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.theme-pill i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #fff6dfcc;
+  flex-shrink: 0;
+}
+.theme-pill:hover {
+  color: #fff;
+  background: #ffffff1a;
+}
+.theme-pill.active {
+  background: #fff6e2;
+  color: #261a14;
+  box-shadow: 0 2px 8px #00000044;
+}
+.theme-pill.active i {
+  border-color: #261a1444;
+}
+
+/* ── Global Stardust Pointer Trail ─────────────────────────────────────── */
+.stardust-trail {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 45;
+}
+
+/* ── Candle-Lit Christmas Eve Hero ─────────────────────────────────────── */
+.hero.christmas-hero {
+  padding: clamp(40px, 4.6vw, 72px) 0 clamp(68px, 7vw, 108px);
+  grid-template-columns: 1.08fr 0.92fr;
+}
+.hero.christmas-hero::before {
+  background: var(--eve-hero-bg);
+}
+.pitch .post-eyebrow {
+  background: var(--eve-eyebrow-bg);
+}
+.pitch .secondary {
+  background: var(--eve-secondary-bg);
+}
+.pitch .secondary:hover {
+  background: var(--eve-secondary-hover);
+}
+.fairy-bulb.emerald {
+  background: #7cf0bd;
+  box-shadow:
+    0 0 10px 3px #42b88399,
+    0 0 22px 6px #42b88333;
+}
+
+.christmas-cta {
+  background: linear-gradient(135deg, #d73549 0%, #a51e31 100%);
+  color: #fff8ea;
+  border: 1px solid #f2c879;
+  box-shadow:
+    0 8px 24px #4d0d1777,
+    inset 0 1px 0 #ff9da966;
+}
+.christmas-cta:hover:not(:disabled) {
+  background: linear-gradient(135deg, #e54055 0%, #ba2439 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 28px #c2283c55,
+    inset 0 1px 0 #ffd1d788;
+}
+.pitch .primary.christmas-cta,
+.teaser-actions .primary.christmas-cta {
+  background: var(--eve-hero-cta-bg);
+  color: var(--eve-hero-cta-color);
+  border-color: var(--eve-hero-cta-border);
+  box-shadow:
+    0 8px 24px #2a060b66,
+    inset 0 1px 0 #fff9e688;
+}
+.pitch .primary.christmas-cta:hover:not(:disabled),
+.teaser-actions .primary.christmas-cta:hover:not(:disabled) {
+  background: var(--eve-hero-cta-hover);
+  transform: translateY(-1px);
+}
+
+/* ── Interactive Living Christmas Tree Showcase ────────────────────────── */
+.tree-showcase {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  width: min(100%, 420px);
+  justify-self: center;
+  text-align: center;
+}
+.tree-hearth-glow {
+  position: absolute;
+  inset: 10% 8% 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #f6c76833 0%,
+    #d94b3818 46%,
+    transparent 74%
+  );
+  filter: blur(12px);
+  animation: hearth-breathe 4.4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes hearth-breathe {
+  from {
+    opacity: 0.72;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+.tree-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 20px 26px #04120e99);
+}
+.tree-fairy-bulb {
+  animation: fairy-glow 2.4s ease-in-out infinite alternate;
+}
+.hero-ornament,
+.tree-star-btn {
+  cursor: pointer;
+  outline: none;
+}
+.hero-ornament:hover circle:nth-of-type(2),
+.hero-ornament.is-ringing circle:nth-of-type(2) {
+  filter: drop-shadow(0 0 8px #ffe59e);
+}
+.star-aura-pulse {
+  animation: fairy-glow 2.2s ease-in-out infinite alternate;
+}
+.tree-burst-sparks text {
+  animation: spark-pop 0.9s ease-out forwards;
+}
+@keyframes spark-pop {
+  0% {
+    opacity: 1;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px) scale(1.4);
+  }
+}
+.tree-showcase-foot {
+  margin-top: 6px;
+}
+.tree-sparkle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: var(--eve-chip-bg);
+  border: 1px solid #e7c27888;
+  color: #fae4b2;
+  font: 500 12.5px 'DM Sans', sans-serif;
+  backdrop-filter: blur(4px);
+}
+.tree-sparkle-btn:hover {
+  background: var(--eve-secondary-hover);
+  border-color: #f6d58e;
+  color: #fff;
+}
+
+/* ── Christmas Teaser Banner ───────────────────────────────────────────── */
+.draft-teaser.christmas-teaser {
+  background: var(--eve-teaser-bg);
+  border: 1.5px solid #d7ae63aa;
+}
+.teaser-actions .secondary {
+  background: var(--eve-secondary-bg);
+}
+.teaser-actions .secondary:hover {
+  background: var(--eve-secondary-hover);
+}
+
+/* ── Remote Christmas Eve Background & Host Tree Board ─────────────────── */
+html:has(.remote-page) {
+  background: var(--eve-remote-solid);
+}
+body:has(.remote-page) {
+  background-image: var(--eve-remote-bg);
+  background-color: var(--eve-remote-solid) !important;
+  background-size: 100% 100%;
+}
+.board-meta-chips span {
+  background: var(--eve-chip-bg);
+}
+.host-tree-panel {
+  position: sticky;
+  top: 28px;
+  padding: 20px 14px 18px;
+  border-radius: 12px;
+  background: var(--eve-panel-bg);
+  border: 1.5px solid #e3ba7066;
+  box-shadow: 0 22px 44px -22px #030e0bcc;
+}
+
+/* ── Player Christmas Journey Shell & Ornament Garland Progress ────────── */
+.player-journey.christmas-journey {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 40px) 0 54px;
+}
+.santa-welcome-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  color: #fff3d8;
+  font-size: 13.5px;
+  text-shadow: 0 1px 6px #04130e88;
+}
+.welcome-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #fce5b3;
+  font-weight: 500;
+}
+.santa-welcome-bar strong {
+  font: 600 11px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--eve-chip-bg);
+  border: 1px solid #d5ae6866;
+  color: #ffe6ae;
+}
+
+.ornament-garland {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+}
+.ornament-garland li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: var(--eve-garland-bg);
+  border: 1px solid var(--eve-garland-border);
+  color: #f4ebe0;
+  font: 600 13px 'DM Sans', sans-serif;
+  transition: all 0.28s ease;
+}
+.ornament-garland li.active {
+  background: linear-gradient(120deg, #faecc9, #efd494);
+  color: #2c1718;
+  border-color: #f6d58b;
+  box-shadow: 0 6px 18px #05161177;
+}
+.ornament-garland li.complete {
+  background: var(--eve-garland-done-bg);
+  color: #fff2d4;
+  border-color: var(--eve-garland-done-border);
+}
+.garland-bauble {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: #1a4236;
+  color: #f4cd7c;
+  border: 1.5px solid #c9a15a88;
+}
+.ornament-garland li.active .garland-bauble {
+  background: var(--eve-ruby);
+  color: #fff4da;
+  border-color: #f5ce80;
+}
+.ornament-garland li.complete .garland-bauble {
+  background: #2b825d;
+  color: #fff;
+  border-color: #aef0ce;
+}
+
+/* ── Shared Ritual Card Frame ──────────────────────────────────────────── */
+.ritual-card {
+  position: relative;
+  border-radius: 12px;
+  padding: clamp(20px, 3vw, 32px);
+  background: linear-gradient(180deg, #fffaf0 0%, #f8eed9 100%);
+  border: 1.5px solid #d5bc8d;
+  border-top: 6px solid transparent;
+  border-image: repeating-linear-gradient(
+      128deg,
+      #c2283c 0 12px,
+      #fff8e8 12px 26px,
+      #1f6b4e 26px 38px,
+      #fff8e8 38px 52px
+    )
+    6 0 0;
+  box-shadow: 0 24px 52px -24px #030f0bdd;
+  color: var(--forest);
+}
+.ritual-head {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.ritual-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 10.5px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--eve-ruby);
+  background: #f5e5c8;
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 1px solid #dcc08c;
+}
+.ritual-head h2 {
+  font: 400 clamp(34px, 4.4vw, 48px)/1.02 var(--serif);
+  color: #11352a;
+  margin: 12px 0 8px;
+  letter-spacing: -0.025em;
+}
+.ritual-head h2 em {
+  color: var(--eve-ruby);
+}
+.ritual-head p {
+  margin: 0 auto;
+  max-width: 500px;
+  color: #4b594f;
+  font-size: 14.5px;
+}
+.ritual-actions {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ritual-counter {
+  font: 600 12px var(--mono);
+  color: #6a5f49;
+}
+
+/* ── Ritual 1: Light the Christmas Tree ────────────────────────────────── */
+.tree-ritual-stage {
+  display: grid;
+  gap: 14px;
+}
+.ritual-tree-svg {
+  width: min(100%, 400px);
+  margin: 0 auto;
+  display: block;
+  border-radius: 12px;
+  border: 3px double #c9a15a;
+  box-shadow: 0 14px 30px -16px #071913cc;
+}
+.ritual-tree-svg.tree-ignited {
+  box-shadow:
+    0 0 32px #f6ca6c55,
+    0 14px 30px -16px #071913cc;
+}
+.tree-hook {
+  cursor: pointer;
+  outline: none;
+}
+.tree-hook.is-target circle:first-child {
+  animation: target-pulse 1.3s ease-in-out infinite;
+}
+@keyframes target-pulse {
+  0%,
+  100% {
+    stroke-opacity: 0.65;
+  }
+  50% {
+    stroke-opacity: 1;
+    fill-opacity: 0.45;
+  }
+}
+.ritual-star.ready {
+  cursor: pointer;
+  animation: target-pulse 1.2s ease-in-out infinite;
+}
+.ornament-tray {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.tray-ornament {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 8px;
+  background: #fffdf6;
+  border: 1.5px solid #d7c39c;
+  color: #213c31;
+  font-size: 12px;
+  font-weight: 600;
+}
+.tray-ornament .tray-icon {
+  font-size: 20px;
+}
+.tray-ornament.selected {
+  background: #fdf1d4;
+  border-color: var(--eve-ruby);
+  box-shadow: 0 0 0 2px #c2283c33;
+}
+.tray-ornament.done {
+  background: #e4efe3;
+  border-color: #98bda0;
+  color: #3e6953;
+  opacity: 0.65;
+}
+
+/* ── Ritual 2: Interactive Crystal Snow Globe ──────────────────────────── */
+.crystal-globe-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.crystal-dome {
+  position: relative;
+  width: min(100%, 270px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid #cde5df;
+  background: radial-gradient(
+    ellipse at 50% 28%,
+    #255d52 0%,
+    #102c30 68%,
+    #0a1d21 100%
+  );
+  box-shadow:
+    inset 10px 10px 26px #dff7f044,
+    inset -10px -8px 24px #06181a88,
+    0 18px 34px -16px #071916bb;
+  touch-action: none;
+  user-select: none;
+}
+.crystal-dome.is-swirlable {
+  cursor: grab;
+}
+.crystal-dome.is-won {
+  border-color: #f6d384;
+  box-shadow:
+    0 0 34px #f5cb7055,
+    inset 10px 10px 26px #fff3c944;
+}
+.dome-village,
+.dome-snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.swirl-prompt-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #fff4d2;
+  font: 600 12px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px #061714;
+  pointer-events: none;
+}
+.crystal-dome.dome-five {
+  width: min(100%, 296px);
+}
+.dome-lantern-arch {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 10px 14px;
+  padding: 18px 18px 46px;
+}
+.dome-lantern-arch .dome-lantern {
+  flex: 0 0 28%;
+}
+.dome-lantern-arch .lantern-orb {
+  width: 46px;
+  height: 46px;
+}
+.dome-lantern-row {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0 14px 28px;
+}
+.dome-lantern {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  padding: 4px;
+  color: #fff6df;
+}
+.lantern-orb {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--lantern-color) 85%, white),
+    var(--lantern-color)
+  );
+  border: 2px solid #ffe9b3;
+  box-shadow: 0 6px 14px #04131188;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.dome-lantern.is-lit .lantern-orb {
+  transform: scale(1.22);
+  box-shadow:
+    0 0 26px 8px #ffe49b,
+    0 0 0 4px #fff7d9;
+}
+.lantern-label {
+  font: 600 11px var(--mono);
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: #0a221dcc;
+  color: #ffeec4;
+}
+.globe-tag-win {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 3;
+  padding: 6px 13px;
+  border-radius: 99px;
+  background: linear-gradient(120deg, #f5d388, #fff1c7);
+  color: #3b260d;
+  font: 600 10.5px var(--mono);
+  letter-spacing: 0.06em;
+  box-shadow: 0 6px 16px #051612aa;
+}
+.crystal-base {
+  width: min(100%, 248px);
+  margin-top: -16px;
+  z-index: 2;
+  padding: 14px 16px;
+  border-radius: 14px 14px 10px 10px;
+  background: linear-gradient(180deg, #523925, #2b1d13 65%, #3d2a1b);
+  border: 1.5px solid #cca462;
+  box-shadow: 0 12px 24px -10px #06140faa;
+  text-align: center;
+}
+.swirl-meter-wrap {
+  display: grid;
+  gap: 9px;
+}
+.swirl-meter-track {
+  height: 7px;
+  border-radius: 99px;
+  background: #1a110b;
+  overflow: hidden;
+  border: 1px solid #8a6d43;
+}
+.swirl-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #e5b762, #fff1be);
+  transition: width 0.2s ease;
+}
+.globe-shake-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1px solid #f0cb7f;
+  background: linear-gradient(110deg, #dbb876, #fae4ad);
+  color: #291c0d;
+  font: 600 12.5px 'DM Sans', sans-serif;
+}
+.carol-beads {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.carol-beads span {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid #dfbf7c;
+  background: #1c130d;
+}
+.carol-beads span.filled {
+  background: #ffe38f;
+  box-shadow: 0 0 10px #ffd778;
+}
+
+/* ── Ritual 3: Satin Ribbon Pull & Wrapping Paper Tear ─────────────────── */
+.present-box-visual {
+  position: relative;
+  width: min(100%, 340px);
+  height: 196px;
+  margin: 0 auto 18px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #d63549, #8d1a2a 85%);
+  border: 2px solid #e4ba6c;
+  box-shadow: 0 18px 34px -16px #3f0a12bb;
+  display: grid;
+  place-items: center;
+}
+.present-ribbon-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  background: linear-gradient(90deg, #cf9e47, #fae19e, #cf9e47);
+  box-shadow: 0 0 12px #58111a55;
+}
+.present-ribbon-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 34px;
+  background: linear-gradient(180deg, #cf9e47, #fae19e, #cf9e47);
+  box-shadow: 0 0 12px #58111a55;
+}
+.present-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 7px 11px;
+  border-radius: 5px;
+  background: #fff9ec;
+  border: 1px dashed #b98f4a;
+  color: #193a2f;
+  text-align: left;
+  transform: rotate(-3deg);
+  box-shadow: 0 5px 12px #2b070d44;
+}
+.present-tag span {
+  display: block;
+  font: 700 10.5px var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--eve-ruby);
+}
+.present-tag small {
+  font: 500 9px var(--mono);
+  color: #635843;
+}
+.present-bow-knot {
+  position: relative;
+  z-index: 3;
+  font-size: 56px;
+  filter: drop-shadow(0 6px 10px #41091288);
+  transition: transform 0.08s linear;
+}
+.ribbon-pull-control {
+  max-width: 380px;
+  margin: 0 auto;
+  display: grid;
+  gap: 10px;
+  text-align: center;
+}
+.ribbon-pull-label {
+  font: 600 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--eve-ruby);
+}
+.ribbon-slider {
+  width: 100%;
+  accent-color: #c2283c;
+  height: 36px;
+  cursor: ew-resize;
+}
+.ribbon-quick-btn {
+  justify-self: center;
+}
+
+.paper-tear-stage {
+  position: relative;
+  width: min(100%, 380px);
+  aspect-ratio: 380 / 220;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 3px solid #d5ab5d;
+  box-shadow: 0 18px 32px -16px #2a0a10aa;
+  touch-action: none;
+  user-select: none;
+}
+.golden-lid-under {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  text-align: center;
+  background: radial-gradient(circle, #fff5cf, #e8bc62);
+  color: #36220a;
+}
+.golden-lid-under strong {
+  font: 700 12px var(--mono);
+  letter-spacing: 0.1em;
+}
+.golden-lid-under span {
+  font: italic 22px var(--serif);
+  color: var(--eve-ruby);
+}
+.wrapping-paper-canvas {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+/* ── Ornament Carousel Reveal ──────────────────────────────────────────── */
+.ornament-carousel-stage {
+  position: relative;
+  text-align: center;
+  padding: 14px 0 8px;
+}
+.ornament-carousel-stage h2 {
+  font: 400 clamp(32px, 4vw, 44px)/1.04 var(--serif);
+  color: #11352a;
+  margin: 12px 0 20px;
+}
+.ornament-carousel {
+  position: relative;
+  padding: 28px 14px;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 45%, #194d3b, #091f18 82%);
+  border: 3px double #deb76d;
+  box-shadow: inset 0 0 36px #04110dcc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 28px);
+  overflow: hidden;
+}
+.carousel-bauble {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font: italic 24px var(--serif);
+  text-align: center;
+}
+.carousel-bauble.ghost {
+  width: 92px;
+  height: 92px;
+  color: #c2d4cc77;
+  background: #173d3199;
+  border: 1px solid #6b918155;
+  font-size: 18px;
+  padding: 8px;
+}
+.carousel-bauble.active {
+  width: 162px;
+  height: 162px;
+  padding: 14px;
+  background: radial-gradient(
+    circle at 32% 28%,
+    color-mix(in srgb, var(--bauble-bg) 72%, white),
+    var(--bauble-bg) 70%,
+    #2b0b11 100%
+  );
+  color: #fff6e0;
+  border: 3px solid #fae0a2;
+  box-shadow:
+    0 0 36px #f7cd7677,
+    0 14px 26px #030e0baa;
+  font-size: clamp(30px, 4vw, 38px);
+  animation: bauble-pop 0.16s ease-out;
+}
+.carousel-bauble.active.locked {
+  background: radial-gradient(circle at 32% 28%, #fff8d9, #eab95c 68%, #9f6d21);
+  color: #143329;
+  box-shadow:
+    0 0 54px #ffdf89cc,
+    0 0 0 6px #fff3c744;
+  animation: reel-lock 0.45s cubic-bezier(0.16, 0.9, 0.3, 1.2);
+}
+.bauble-cap {
+  position: absolute;
+  top: -12px;
+  width: 26px;
+  height: 14px;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(90deg, #b88a3a, #fae09f, #b88a3a);
+  border: 1px solid #fff3c9;
+}
+.carousel-status {
+  margin: 16px 0 0;
+  font: 600 12px var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--eve-ruby);
+}
+@keyframes bauble-pop {
+  from {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Theatrical Welcome Curtain & Flying Santa Sleigh ──────────────────── */
+.welcome-curtain-card {
+  text-align: center;
+  padding: clamp(28px, 4.5vw, 48px) clamp(20px, 4vw, 38px);
+}
+.welcome-emblem {
+  font-size: 62px;
+  line-height: 1;
+  margin: 18px 0 10px;
+  filter: drop-shadow(0 8px 18px #c2283c44);
+  animation: hearth-breathe 2.6s ease-in-out infinite alternate;
+}
+.welcome-curtain-card h2 {
+  font: 400 clamp(38px, 5vw, 56px)/1.02 var(--serif);
+  color: #11352a;
+  margin: 8px 0 12px;
+}
+.welcome-curtain-card h2 em {
+  color: var(--eve-ruby);
+}
+.welcome-copy {
+  max-width: 470px;
+  margin: 0 auto 20px;
+  color: #4a574d;
+  font-size: 15.5px;
+}
+.sound-tip-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: #f5e6c8;
+  border: 1px dashed #c89d54;
+  color: #6b3f19;
+  font: 600 12.5px 'DM Sans', sans-serif;
+}
+.welcome-start-btn {
+  padding: 0 28px;
+  min-height: 52px;
+  font-size: 15.5px;
+}
+
+.sleigh-flyby {
+  position: absolute;
+  top: 2px;
+  left: -120px;
+  display: inline-flex;
+  gap: 6px;
+  font-size: 22px;
+  pointer-events: none;
+  z-index: 4;
+  transform: scaleX(-1);
+  animation: sleigh-streak 3.8s ease-in-out infinite;
+}
+@keyframes sleigh-streak {
+  0% {
+    transform: translateX(0) translateY(8px) scaleX(-1);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(760px) translateY(-14px) scaleX(-1);
+    opacity: 0;
+  }
+}
+
+/* ── Open Wish-List Hint Card ──────────────────────────────────────────── */
+.wishlist-card {
+  margin-top: 20px;
+  padding: clamp(18px, 2.8vw, 26px);
+}
+.wishlist-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--eve-ruby);
+  margin-bottom: 14px;
+}
+.wishlist-card-head svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.wishlist-card-head h3 {
+  font: 400 28px/1.08 var(--serif);
+  color: #11352a;
+  margin: 0 0 4px;
+}
+.wishlist-card-head p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #535f54;
+}
+.wishlist-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.wish-chip {
+  padding: 6px 11px;
+  border-radius: 99px;
+  border: 1px solid #d7be8f;
+  background: #fffdf6;
+  color: #274437;
+  font: 500 12px 'DM Sans', sans-serif;
+}
+.wish-chip:hover {
+  background: #f5e5c4;
+  border-color: var(--eve-ruby);
+}
+.wishlist-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.wishlist-form input {
+  flex: 1 1 240px;
+  border: 1px solid #c5b694;
+  background: #fffdf6;
+  color: var(--forest);
+  border-radius: 6px;
+  padding: 10px 13px;
+  font-size: 14.5px;
+}
+
+/* ── Mobile Adjustments ────────────────────────────────────────────────── */
+@media (max-width: 820px) {
+  .theme-pill span {
+    display: none;
+  }
+  .theme-pill {
+    padding: 6px;
+  }
+}
+@media (max-width: 750px) {
+  .hero.christmas-hero {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 36px 0 62px;
+  }
+  .tree-showcase {
+    width: min(82vw, 310px);
+  }
+  .ornament-garland li {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11.5px;
+    padding: 7px 4px;
+    text-align: center;
+  }
+  .ornament-tray {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .carousel-bauble.ghost {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tree-hearth-glow,
+  .tree-fairy-bulb,
+  .star-aura-pulse,
+  .tree-hook.is-target circle:first-child,
+  .ritual-star.ready,
+  .carousel-bauble.active,
+  .welcome-emblem,
+  .sleigh-flyby {
+    animation: none !important;
+  }
+}

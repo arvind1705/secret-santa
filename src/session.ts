@@ -5,13 +5,24 @@ export interface Pass {
   token: string
 }
 export function stored(code: string, host: boolean): Pass | null {
-  const invite =
-    !host && new URLSearchParams(location.hash.slice(1)).get('pass')
-  if (invite && /^[a-f0-9-]{36}$/i.test(invite)) return { code, token: invite }
-  const token = localStorage.getItem(
-    'heist.' + code + (host ? '.host' : '.player'),
-  )
-  return token ? { code, token } : null
+  const invite = new URLSearchParams(location.hash.slice(1)).get('pass')
+  if (invite && /^[a-f0-9-]{36}$/i.test(invite)) {
+    const pass = { code, token: invite }
+    try {
+      save(pass, host)
+    } catch {
+      /* private browsing may block storage */
+    }
+    return pass
+  }
+  try {
+    const token = localStorage.getItem(
+      'heist.' + code + (host ? '.host' : '.player'),
+    )
+    return token ? { code, token } : null
+  } catch {
+    return null
+  }
 }
 export function save(pass: Pass, host: boolean) {
   localStorage.setItem(

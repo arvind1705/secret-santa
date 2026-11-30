@@ -10,16 +10,18 @@ import {
   ArrowRight,
   BookOpen,
   Clock3,
-  Mail,
   Gift,
-  KeyRound,
+  Lock,
   Monitor,
   ScanLine,
   Shuffle,
   Snowflake,
+  Sparkles,
+  Trees,
   Users,
   Volume2,
   VolumeX,
+  Wand2,
   X,
   type LucideIcon,
 } from 'lucide-react'
@@ -32,34 +34,60 @@ import '@fontsource/dm-sans/400.css'
 import '@fontsource/dm-sans/600.css'
 import '@fontsource/ibm-plex-mono/500.css'
 import Play from './Play'
-import WinterVault from './WinterVault'
+import ChristmasTreeHero from './ChristmasTreeHero'
 import Practice from './Practice'
+import HolidaySnow from './HolidaySnow'
+import StardustTrail from './StardustTrail'
 import { Badge } from './Badge'
 import { useSoundPreference } from './soundPreference'
+import { themes, useChristmasTheme } from './theme'
 import { api, save, stored, type Pass } from './session'
 import './style.css'
 import '@fontsource/instrument-serif/latin-400.css'
 import '@fontsource/instrument-serif/latin-400-italic.css'
 import './christmas.css'
 import './night-post.css'
+import './christmas-eve.css'
 
-const phases: { icon: LucideIcon; title: string; text: string }[] = [
+const phases: {
+  icon: LucideIcon
+  step: string
+  title: string
+  text: string
+}[] = [
   {
-    icon: Mail,
-    title: 'Write the invitations',
-    text: 'Put the names in your Christmas postbag. Send each friend their own private link.',
+    icon: Trees,
+    step: '01',
+    title: 'Light the Christmas Tree',
+    text: 'Hang glowing ornaments along the pine branches until the golden North Star ignites with cascading celesta chimes.',
   },
   {
-    icon: KeyRound,
-    title: 'Turn the brass key',
-    text: 'Connect the train tracks, echo the bells, and turn the vault wheels.',
+    icon: Snowflake,
+    step: '02',
+    title: 'Swirl the Magic Snow Globe',
+    text: 'Shake your phone or swirl a crystal blizzard to wake the sleigh bells and echo a glowing three-note carol.',
   },
   {
     icon: Gift,
-    title: 'Break the wax seal',
-    text: 'Inside the letter is the name of the person you’ll surprise this Christmas.',
+    step: '03',
+    title: 'Untie, Rip & Unwrap',
+    text: 'Pull the satin ribbon bow, tear open the holly wrapping paper, and watch your friends’ ornaments whirl into your match.',
   },
 ]
+
+const sampleTen = [
+  'Maya',
+  'Noah',
+  'Arjun',
+  'Priya',
+  'Liam',
+  'Chloe',
+  'Rohan',
+  'Zoya',
+  'Kabir',
+  'Elena',
+].join('\n')
+
 const aliases = [
   'Tinsel Fox',
   'Silent Sleigh',
@@ -72,11 +100,13 @@ const aliases = [
   'Ginger Snap',
   'Silver Bell',
 ]
+
 type Mode = 'host' | 'join' | 'manual' | null
 const getRoute = () => ({
   code: new URLSearchParams(location.search).get('room')?.toUpperCase() || '',
   host: new URLSearchParams(location.search).has('host'),
 })
+
 function Modal({
   title,
   children,
@@ -111,77 +141,163 @@ function Modal({
         >
           <X size={19} />
         </button>
-        <Badge>NORTH POLE POST</Badge>
+        <Badge>CHRISTMAS EVE DRAFT</Badge>
         <h2>{title}</h2>
         {children}
       </div>
     </dialog>
   )
 }
-function Landing({ show }: { show: (m: Mode) => void }) {
+
+function Landing({
+  show,
+  sound,
+}: {
+  show: (m: Mode) => void
+  sound: boolean
+}) {
   return (
     <>
-      <section className="hero">
+      <section className="hero christmas-hero">
+        <div className="hero-atmosphere" aria-hidden="true">
+          <div className="fairy-garland">
+            {Array.from({ length: 18 }, (_, i) => (
+              <span
+                key={i}
+                className={
+                  'fairy-bulb ' +
+                  (i % 3 === 1 ? 'crimson' : i % 3 === 2 ? 'emerald' : 'gold')
+                }
+                style={{ animationDelay: (i % 6) * 0.42 + 's' }}
+              />
+            ))}
+          </div>
+          <HolidaySnow density={64} embers />
+        </div>
+
         <div className="pitch">
           <span className="post-eyebrow">
-            <Mail size={15} /> The midnight Christmas post
+            <Sparkles size={14} /> Secret Santa Christmas Draft · 3 to 30 Friends
           </span>
           <h1>
-            The North Pole
+            Unwrap Your
             <br />
-            <em>Heist.</em>
+            <em>Secret Santa.</em>
           </h1>
           <p>
-            Send your friends aboard the night train. Three puzzles and a
-            wax-sealed letter stand between each player and their Secret Santa
-            draw.
+            Turn your holiday gift draw into pure Christmas Eve magic. Send each
+            friend a private invitation—they’ll light the tree, swirl a glowing
+            snow globe, and physically rip open their present under the
+            branches.
           </p>
           <div className="buttons">
-            <button className="primary" onClick={() => show('host')}>
-              <KeyRound size={18} /> Host a heist <ArrowRight size={17} />
+            <button
+              className="primary christmas-cta"
+              onClick={() => show('host')}
+            >
+              <Gift size={18} /> Start a Christmas Draft{' '}
+              <ArrowRight size={17} />
             </button>
             <a className="secondary" href="/?practice=1">
-              Play a practice run <ArrowRight size={16} />
+              Unwrap a Demo Gift <ArrowRight size={16} />
             </a>
           </div>
 
           <div className="facts">
             <span>
               <Users />
-              3–30 by post
+              3–30 friends
             </span>
             <span>
               <Clock3 />
               Play anytime
             </span>
+            <span>
+              <Lock />
+              100% secret draw
+            </span>
           </div>
         </div>
-        <WinterVault preview globe />
+
+        <ChristmasTreeHero sound={sound} />
       </section>
+
       <section className="brief">
         <div className="section-title">
-          <h2>How the Christmas post works</h2>
+          <h2>Three Christmas Eve rituals before the big reveal</h2>
           <div className="rule" />
           <Snowflake className="section-flake" size={17} />
         </div>
-        <div className="cards">
-          {phases.map(({ icon: Icon, title, text }) => (
-            <article className="brief-card" key={title}>
+        <div className="cards draft-steps-grid">
+          {phases.map(({ icon: Icon, step, title, text }) => (
+            <article className="brief-card draft-step-card" key={title}>
               <div className="card-top">
                 <Icon size={24} strokeWidth={1.5} />
+                <span className="step-num">RITUAL {step}</span>
               </div>
               <h3>{title}</h3>
               <p>{text}</p>
             </article>
           ))}
         </div>
+
+        <div className="draft-teaser christmas-teaser">
+          <div className="teaser-copy">
+            <span className="post-eyebrow">
+              <Sparkles size={13} /> Tactile Magic + Holiday Audio
+            </span>
+            <h3>
+              Pull the satin bow. Rip the paper. <em>Feel the WOW.</em>
+            </h3>
+            <p>
+              Built with synthesized celesta chimes, real sleigh bells,
+              wrapping-paper crinkle foley, and touch-to-tear physics—every
+              friend gets an unforgettable Christmas Eve unwrap and a gold-foil
+              gift tag they can save to their phone.
+            </p>
+            <div className="teaser-actions">
+              <a className="primary christmas-cta" href="/?practice=1">
+                Experience the Demo Unwrap <ArrowRight size={16} />
+              </a>
+              <button className="secondary" onClick={() => show('host')}>
+                Create your group’s draft
+              </button>
+            </div>
+          </div>
+          <div className="teaser-ticket-wrap" aria-hidden="true">
+            <div className="teaser-ticket">
+              <div className="teaser-ticket-head">
+                <span>✦ SECRET SANTA · DRAFT TICKET ✦</span>
+                <span>PICK #04</span>
+              </div>
+              <p className="teaser-for">You are Secret Santa for</p>
+              <strong className="teaser-mystery">
+                <span>🎁 Unwrap to Reveal</span>
+              </strong>
+              <p className="teaser-hint">
+                “Single-origin coffee beans &amp; a cozy scarf…”
+              </p>
+              <div className="teaser-stamps">
+                <span>🎄 Tree Lit</span>
+                <span>❄️ Globe Swirled</span>
+                <span>🎀 Unwrapped</span>
+              </div>
+              <div className="teaser-wax">
+                <Snowflake size={18} />
+              </div>
+            </div>
+          </div>
+        </div>
+
         <button className="join-live" onClick={() => show('join')}>
-          <ScanLine size={16} /> Join a live crew <ArrowRight size={14} />
+          <ScanLine size={16} /> Hosting a 10-player live party screen? Join a
+          live crew <ArrowRight size={14} />
         </button>
       </section>
     </>
   )
 }
+
 function StartForm({
   initial,
   starting,
@@ -192,10 +308,16 @@ function StartForm({
   enter: (pass: Pass, host: boolean) => void
 }) {
   const [remote, setRemote] = useState(true)
+  const [namesText, setNamesText] = useState('')
   const [code, setCode] = useState(initial),
     [alias, setAlias] = useState(''),
     [error, setError] = useState(''),
     [busy, setBusy] = useState(false)
+  const parsedNames = namesText
+    .split(/\r?\n/)
+    .map((n) => n.trim())
+    .filter(Boolean)
+
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setBusy(true)
@@ -210,10 +332,7 @@ function StartForm({
               ? {
                   ...fields,
                   mode: 'remote',
-                  names: String(fields.names || '')
-                    .split(/\r?\n/)
-                    .map((n) => n.trim())
-                    .filter(Boolean),
+                  names: parsedNames,
                 }
               : fields,
           ),
@@ -243,56 +362,89 @@ function StartForm({
       setBusy(false)
     }
   }
+
   return (
     <form onSubmit={submit}>
       {starting === 'host' ? (
         <>
           <fieldset className="choose-mode">
-            <legend>How will everyone play?</legend>
+            <legend>Choose your exchange style</legend>
             <button
               type="button"
               aria-pressed={remote}
               onClick={() => setRemote(true)}
             >
-              <Gift size={17} /> Christmas post
+              <Gift size={17} /> Under the Tree (Remote)
             </button>
             <button
               type="button"
               aria-pressed={!remote}
               onClick={() => setRemote(false)}
             >
-              <Monitor size={17} /> Live heist
+              <Monitor size={17} /> Live Party (10)
             </button>
           </fieldset>
           {remote ? (
             <>
               <p>
-                One personal invitation per player. Everyone can crack the vault
-                at a different time.
+                Everyone gets a private link to light the tree, swirl the snow
+                globe, and unwrap their own Secret Santa present.
               </p>
               <label>
-                Crew names <small>3–30, one per line</small>
+                <span className="roster-label-row">
+                  <span>
+                    Group roster <small>3–30, one per line</small>
+                  </span>
+                  <span
+                    className={
+                      'roster-count ' +
+                      (parsedNames.length >= 3 && parsedNames.length <= 30
+                        ? 'ready'
+                        : '')
+                    }
+                  >
+                    {parsedNames.length}{' '}
+                    {parsedNames.length === 1 ? 'friend' : 'friends'}
+                  </span>
+                </span>
                 <textarea
                   required
                   rows={5}
                   name="names"
-                  placeholder={'Maya\nNoah\nArjun'}
+                  value={namesText}
+                  onChange={(e) => setNamesText(e.target.value)}
+                  placeholder={'Maya\nNoah\nArjun\nPriya'}
                 />
               </label>
+              <button
+                type="button"
+                className="sample-fill-btn"
+                onClick={() => setNamesText(sampleTen)}
+              >
+                <Wand2 size={14} /> Fill 10 sample names
+              </button>
             </>
           ) : (
             <p>
-              Open this room on a shared screen. Ten agents join on their phones
-              and play together.
+              Open this room on a shared screen. Ten friends join on their
+              phones and play together live.
             </p>
           )}
           <label>
             Gift budget <small>optional</small>
-            <input name="budget" placeholder="e.g. ₹1,000" maxLength={40} />
+            <input
+              name="budget"
+              placeholder="e.g. ₹1,500 or $30"
+              maxLength={40}
+            />
           </label>
           <label>
-            Exchange date <small>optional</small>
-            <input name="date" type="date" />
+            Exchange date / note <small>optional</small>
+            <input
+              name="date"
+              placeholder="e.g. Dec 25 (gifts before Christmas Eve)"
+              maxLength={64}
+            />
           </label>
         </>
       ) : (
@@ -366,20 +518,20 @@ function StartForm({
           {error}
         </p>
       )}
-      <button className="primary full" disabled={busy}>
+      <button className="primary christmas-cta full" disabled={busy}>
         {busy
-          ? 'Connecting…'
+          ? 'Wrapping presents…'
           : starting === 'host'
             ? remote
-              ? 'Prepare invitations'
-              : 'Create heist room'
+              ? 'Create Christmas Draft Board'
+              : 'Create live party room'
             : 'Join the crew'}{' '}
         <ArrowRight size={16} />
       </button>
     </form>
   )
 }
-// randomUUID requires HTTPS. LAN rooms still have access to getRandomValues.
+
 function newPlayerKey() {
   const b = crypto.getRandomValues(new Uint8Array(16))
   b[6] = (b[6] & 15) | 64
@@ -393,12 +545,13 @@ function newPlayerKey() {
     h.slice(20),
   ].join('-')
 }
+
 function Manual() {
   return (
     <div className="manual">
       <p>
-        Choose Christmas post for a remote exchange. Each friend gets a personal
-        invitation and can take a turn on their own schedule.
+        Create an Under the Tree exchange for 3–30 friends. Every person gets a
+        personal link to unwrap their own Secret Santa match on their schedule.
       </p>
       {phases.map(({ title, text }, i) => (
         <div key={title}>
@@ -410,12 +563,13 @@ function Manual() {
         </div>
       ))}
       <p>
-        For a party together, choose Live heist when you create a room. Ten
-        players scan the shared screen and solve five paired missions.
+        For an in-person party, pick Live Party (10) to run a shared-screen
+        heist game with phones.
       </p>
     </div>
   )
 }
+
 function App() {
   const [route, setRoute] = useState(getRoute),
     [pass, setPass] = useState<Pass | null>(() => {
@@ -426,12 +580,15 @@ function App() {
     getRoute().code && !pass ? 'join' : null,
   )
   const { sound, toggleSound } = useSoundPreference()
+  const { theme, setTheme } = useChristmasTheme()
+
   function leave() {
     history.pushState({}, '', '/')
     setRoute(getRoute())
     setMode(null)
     setPass(null)
   }
+
   useEffect(() => {
     const cb = () => {
       const r = getRoute(),
@@ -443,6 +600,7 @@ function App() {
     window.addEventListener('popstate', cb)
     return () => window.removeEventListener('popstate', cb)
   }, [])
+
   useEffect(() => {
     if (!pass && !matchMedia('(prefers-reduced-motion: reduce)').matches)
       gsap.fromTo(
@@ -451,6 +609,7 @@ function App() {
         { opacity: 1, y: 0, duration: 0.42, stagger: 0.09, clearProps: 'all' },
       )
   }, [pass])
+
   function enter(p: Pass, host: boolean) {
     save(p, host)
     history.pushState({}, '', '/?room=' + p.code + (host ? '&host=1' : ''))
@@ -458,8 +617,10 @@ function App() {
     setPass(p)
     setMode(null)
   }
+
   return (
     <>
+      <StardustTrail />
       <header>
         <div className="nav shell">
           <a
@@ -471,9 +632,25 @@ function App() {
             }}
           >
             <img src="/mark.svg" alt="" />
-            <span>North Pole Post</span>
+            <span>Under the Tree</span>
           </a>
           <div className="nav-right">
+            <div className="theme-switcher" role="group" aria-label="Christmas theme">
+              {themes.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  className={'theme-pill ' + (theme === t.id ? 'active' : '')}
+                  aria-pressed={theme === t.id}
+                  aria-label={`Switch theme to ${t.label}`}
+                  title={t.label}
+                  onClick={() => setTheme(t.id)}
+                >
+                  <i style={{ background: t.swatch }} aria-hidden="true" />
+                  <span>{t.label}</span>
+                </button>
+              ))}
+            </div>
             <button
               className="sound"
               onClick={toggleSound}
@@ -484,7 +661,7 @@ function App() {
               <span>SOUND {sound ? 'ON' : 'OFF'}</span>
             </button>
             <button className="guide" onClick={() => setMode('manual')}>
-              <BookOpen size={16} /> How to play
+              <BookOpen size={16} /> How it works
             </button>
           </div>
         </div>
@@ -500,25 +677,25 @@ function App() {
         ) : new URLSearchParams(location.search).has('practice') ? (
           <Practice sound={sound} />
         ) : (
-          <Landing show={setMode} />
+          <Landing show={setMode} sound={sound} />
         )}
       </main>
       <footer>
         <div className="shell">
           <span>
-            <Snowflake size={14} /> NORTH POLE POST OFFICE
+            <Snowflake size={14} /> UNDER THE TREE · SECRET SANTA DRAFT
           </span>
-          <span>Christmas correspondence</span>
+          <span>Holiday Gift Exchange</span>
         </div>
       </footer>
       {mode && (
         <Modal
           title={
             mode === 'host'
-              ? 'Host a heist'
+              ? 'Start a Christmas Draft'
               : mode === 'join'
-                ? 'Join a crew'
-                : 'How to play'
+                ? 'Join a live crew'
+                : 'How the Christmas draft works'
           }
           close={() => setMode(null)}
         >
@@ -532,4 +709,5 @@ function App() {
     </>
   )
 }
+
 createRoot(document.getElementById('root')!).render(<App />)

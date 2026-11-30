@@ -51,7 +51,12 @@ export default function WinterVault({
     }
   }, [])
   return (
-    <figure className={globe ? 'snow-globe' : 'postcard'}>
+    <figure
+      className={
+        (globe ? 'snow-globe' : 'postcard') +
+        ((preview ? demo : open) ? ' vault-opened' : '')
+      }
+    >
       <div
         className={
           'winter-window ' + ((preview ? demo : open) ? 'is-open' : '')
@@ -74,16 +79,16 @@ export default function WinterVault({
           <div className="postmark" aria-hidden="true">
             <span>NORTH POLE</span>
             <b>✶</b>
-            <small>ARCTIC POST</small>
+            <small>DRAFT VAULT</small>
           </div>
         )}
       </div>
       <figcaption>
-        {!globe && <span>Greetings from the North Pole</span>}
+        {!globe && <span>Secret Santa Draft Vault</span>}
         {preview ? (
           <button onClick={() => setDemo(!demo)} aria-pressed={demo}>
             {demo ? <RotateCcw size={14} /> : <KeyRound size={14} />}{' '}
-            {demo ? 'Close vault' : 'Try the vault'}
+            {demo ? 'Close vault' : 'Peek inside the vault'}
           </button>
         ) : (
           <span className="post-star">✶</span>

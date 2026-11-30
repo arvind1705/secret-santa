@@ -425,7 +425,7 @@ export function mountVaultScene(
     )
     letter.rotation.z = -0.1 + lift * 0.15
     letter.rotation.y = lift * 0.31
-    flash.intensity = Math.abs(angle) * 2.2 + Math.sin(lift * Math.PI) * 1.4
+    flash.intensity = Math.abs(angle) * 3.1 + Math.sin(lift * Math.PI) * 2.2
     const orbit = media.matches ? 0 : Math.sin(t * 0.22) * 0.08 + px * 0.12
     camera.position.set(
       4.0 + orbit * 2.8,

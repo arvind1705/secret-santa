@@ -182,7 +182,9 @@ export default function ClockworkLock({
           ))}
         </div>
         <span className="gear-count" aria-live="polite">
-          {matched} / 3 stars aligned
+          {matched === 3
+            ? '✦ All 3 stars aligned — Vault ready ✦'
+            : `${matched} / 3 stars aligned`}
         </span>
       </div>
       <div className="rail-actions">
@@ -192,7 +194,7 @@ export default function ClockworkLock({
           onClick={open}
         >
           <KeyRound size={18} />
-          {busy ? 'Opening…' : 'Unlock my letter'}
+          {busy ? 'Opening vault…' : 'Enter the Draft Vault'}
         </button>
         <button
           className="hint-link"
