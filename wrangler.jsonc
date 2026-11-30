@@ -1,0 +1,10 @@
+{
+  "name": "the-north-pole-heist",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-01-01",
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "HeistRoom" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["HeistRoom"] }],
+  "assets": { "not_found_handling": "single-page-application" },
+}

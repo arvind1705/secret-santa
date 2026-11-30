@@ -1,0 +1,435 @@
+/* The night train print also forms the landscape around each player's ticket. */
+:root {
+  --night: #113532;
+  --brass: #e4bb77;
+  --night-print: url('./assets/midnight-rail.webp');
+}
+header,
+footer {
+  background: var(--night);
+  color: #ddd5bb;
+  border-color: #987f57;
+}
+header {
+  border-top: 3px solid #b19a69;
+}
+.brand {
+  color: #fff3d8;
+}
+.sound,
+footer svg {
+  color: #dfc59b;
+}
+.sound:hover {
+  color: #fff5dc;
+}
+.guide {
+  border-color: #688278;
+  color: #f5ead3;
+}
+.guide:hover {
+  color: white;
+  background: #254b42;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(34px, 4vw, 72px) 0 clamp(100px, 10vw, 170px);
+  grid-template-columns: 1.1fr 0.9fr;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc((100% - 100vw) / 2);
+  background:
+    linear-gradient(90deg, #102e2eaa, #102e2e00 70%) center/cover,
+    var(--night-print) center bottom/cover var(--night);
+}
+.pitch .post-eyebrow {
+  color: #e6c991;
+  font-size: 10px;
+  letter-spacing: 0.17em;
+}
+.pitch h1 {
+  font-size: clamp(72px, 7.9vw, 117px);
+  margin: 19px 0 17px;
+  line-height: 0.88;
+  color: #fff4da;
+}
+.pitch h1 em {
+  color: #edc387;
+}
+.pitch p {
+  color: #f1eadb;
+  max-width: 390px;
+  line-height: 1.55;
+}
+.pitch .primary {
+  background: #f5e4c1;
+  color: #273d34;
+  border-color: #f5e4c1;
+}
+.pitch .primary:hover {
+  background: #fff3d8;
+}
+.pitch .secondary {
+  border-color: #a5b1a0;
+  background: #173b36b8;
+  color: #f5ead3;
+  text-decoration: none;
+}
+.pitch .secondary:hover {
+  background: #284d43;
+  color: white;
+}
+.pitch .facts,
+.pitch .facts svg {
+  color: #e1d7bb;
+}
+.pitch .facts span {
+  border-color: #6e8373;
+}
+/* The scene stays interactive inside the curved glass. */
+.snow-globe {
+  position: relative;
+  width: min(100%, 400px);
+  margin: 0;
+  justify-self: center;
+  align-self: center;
+  filter: drop-shadow(0 13px 10px #09262377);
+}
+.snow-globe .winter-window {
+  aspect-ratio: 1.12;
+  border-radius: 50% 50% 36% 36% / 56% 56% 43% 43%;
+  border: 1px solid #adccc4;
+  background: radial-gradient(
+    ellipse at 60% 33%,
+    #456a73,
+    #182f3b 67%,
+    #b5bfa6
+  );
+}
+.snow-globe .winter-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 29% 12%, #fffbe84d, transparent 18%),
+    radial-gradient(ellipse at 87% 73%, #dbeee51a, transparent 29%);
+  box-shadow:
+    inset 5px 5px 10px #d0f3e459,
+    inset -5px -3px 13px #b9d9d595,
+    inset 0 0 2px 2px #edf3ce70;
+}
+.snow-globe figcaption {
+  position: relative;
+  width: 76%;
+  margin: -5% auto 0;
+  padding: 9px 0;
+  text-align: center;
+  background: linear-gradient(
+    #916b3d,
+    #cfad73 8%,
+    #544327 12%,
+    #423423 70%,
+    #90714a 76%,
+    #3d3225 88%,
+    #9f855d 98%
+  );
+  border: 1px solid #cfaf7f;
+  border-radius: 13% 13% 9% 9% / 37% 37% 25% 25%;
+}
+.snow-globe figcaption button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  font: italic 21px var(--serif);
+  padding: 0 16px;
+  border: 3px double #907244;
+  border-radius: 4px;
+  color: #3e3220;
+  background: linear-gradient(105deg, #d4b580, #f4db9f, #d8bb85);
+}
+.brief {
+  padding-top: clamp(26px, 3vw, 46px);
+}
+.brief .cards {
+  gap: clamp(12px, 3vw, 40px);
+}
+.brief-card {
+  padding: 8px 0 9px 52px;
+  background: none;
+  border: 0;
+}
+.brief-card .card-top svg {
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 39px;
+  height: 45px;
+  background: #efe2c5;
+  padding: 8px;
+  border: 1px dashed #927649;
+  color: #784433;
+}
+.brief-card .card-top {
+  margin: 0;
+}
+.join-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #9d9e88;
+  color: var(--forest);
+  margin-top: 21px;
+  padding: 5px 0;
+}
+body:has(.remote-page) {
+  background-image: linear-gradient(#12312c80, #12312cb8), var(--night-print);
+  background-color: var(--night) !important;
+  background-size: cover;
+  background-position: center;
+}
+.remote-heading h1,
+.remote-heading h1 em {
+  color: #fff0d5;
+}
+.remote-heading .post-eyebrow,
+.remote-heading h1 em {
+  color: #ecc987;
+}
+.remote-heading p,
+.remote-page .journey-header,
+.remote-page .journey-header strong,
+.has-letter .hint-box,
+.has-letter .hint-box label,
+.remote-page + .practice-exit a,
+.practice-exit .hint-link {
+  color: #fff3dc;
+}
+.remote-page .journey-header,
+.remote-heading p,
+.hint-box summary,
+.practice-exit {
+  text-shadow: 0 1px 4px #183932;
+}
+.hint-box form {
+  background: var(--paper);
+  padding: 14px;
+  margin-top: 10px;
+  text-shadow: none;
+}
+.has-letter .hint-box label {
+  color: var(--forest);
+}
+.practice-exit a.secondary,
+.practice-exit .hint-link {
+  background: var(--night);
+  color: #fff3da;
+}
+.letter-sheet,
+.player-journey .rail-ticket,
+.modal-in {
+  border-top: 5px solid transparent;
+  border-image: repeating-linear-gradient(
+      128deg,
+      #994a46 0 10px,
+      #f9efda 10px 24px,
+      #537365 24px 34px,
+      #f9efda 34px 48px
+    )
+    5 0 0;
+  background-color: #fcf5e5;
+}
+.modal-in {
+  position: relative;
+}
+.player-journey .postage-stamps {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 13px;
+  padding: 0;
+}
+.player-journey .postage-stamps li {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 5px;
+  border: 1px dashed #cad0b76b;
+  border-radius: 2px;
+  background: #183d36eb;
+  color: #eeead6;
+  font:
+    600 13px 'DM Sans',
+    sans-serif;
+}
+.postage-stamps li:first-child {
+  --stamp-ink: #486253;
+}
+.postage-stamps li:nth-child(2) {
+  --stamp-ink: #804248;
+}
+.postage-stamps li:nth-child(3) {
+  --stamp-ink: #505b73;
+}
+.player-journey .postage-stamps li[aria-current='step'] {
+  background: #f5e6c3;
+  color: #322f24;
+  border: 1px solid #d4b879;
+}
+.player-journey .postage-stamps .complete {
+  background: #e1e7ce;
+  color: #203f32;
+}
+.stamp-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 34px;
+  background: #f7ecce;
+  color: var(--stamp-ink);
+  -webkit-mask:
+    radial-gradient(circle at 3px 0, transparent 1.4px, #000 1.6px) 0 0/6px 51%
+      repeat-x,
+    radial-gradient(circle at 3px 100%, transparent 1.4px, #000 1.6px) 0
+      100%/6px 51% repeat-x;
+  mask:
+    radial-gradient(circle at 3px 0, transparent 1.4px, #000 1.6px) 0 0/6px 51%
+      repeat-x,
+    radial-gradient(circle at 3px 100%, transparent 1.4px, #000 1.6px) 0
+      100%/6px 51% repeat-x;
+}
+.stamp-art svg:first-child {
+  width: 24px;
+  height: 26px;
+  padding: 2px;
+  border: 1px solid currentColor;
+}
+.postage-stamps .complete .stamp-art {
+  transform: rotate(-6deg);
+}
+.stamp-check {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  color: #fff6df;
+  background: #276344;
+  stroke-width: 3px;
+}
+.private-letter .postage-stamps {
+  padding-bottom: 14px;
+  border-bottom: 1px dashed #b3a78b;
+  margin-bottom: 20px;
+}
+.player-journey .private-letter .postage-stamps li {
+  background: none;
+  border: 0;
+}
+@media (max-width: 750px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 30px 0 70px;
+  }
+  .hero::before {
+    background-position:
+      center,
+      59% bottom;
+  }
+  .pitch h1 {
+    font-size: clamp(62px, 12vw, 85px);
+    margin: 15px 0;
+  }
+  .pitch p {
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+  .snow-globe {
+    width: min(62vw, 245px);
+  }
+  .snow-globe figcaption {
+    padding: 4px 0;
+  }
+  .snow-globe figcaption button {
+    min-height: 33px;
+    font-size: 18px;
+  }
+  .brief-card {
+    padding: 3px 0 5px 52px;
+  }
+  .brief-card .card-top svg {
+    top: 3px;
+  }
+}
+@media (max-width: 450px) {
+  .pitch h1 {
+    font-size: clamp(53px, 12vw, 60px);
+  }
+  .hero .buttons {
+    gap: 8px;
+  }
+  .hero .buttons > * {
+    padding-inline: 11px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .hero .buttons .primary svg:last-child {
+    display: none;
+  }
+  .player-journey .postage-stamps li {
+    gap: 4px;
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+  .remote-page .journey-header {
+    margin-bottom: 9px;
+  }
+  .postage-stamps .stamp-art {
+    width: 24px;
+    height: 29px;
+  }
+  .stamp-art svg:first-child {
+    width: 20px;
+    height: 23px;
+  }
+}
+
+.bell-ticket .bell-loft {
+  background:
+    repeating-linear-gradient(
+      52deg,
+      transparent 0 55px,
+      #daaf8730 55px 57px,
+      transparent 57px 111px
+    ),
+    repeating-linear-gradient(
+      -52deg,
+      transparent 0 55px,
+      #daaf8730 55px 57px,
+      transparent 57px 111px
+    ),
+    radial-gradient(ellipse at 50% 0%, #714851, #3e2b3c 83%);
+}
+.lock-ticket .gear-case {
+  background: radial-gradient(
+    ellipse at 50% 10%,
+    #4c6071,
+    #253a4b 62%,
+    #192e39
+  );
+}

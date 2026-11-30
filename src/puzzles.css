@@ -1,0 +1,653 @@
+.rail-ticket {
+  min-width: 0;
+  position: relative;
+  border: 1px solid var(--paper-edge);
+  border-radius: 4px;
+  background: #fcf7e9;
+  padding: clamp(16px, 2.4vw, 32px);
+  box-shadow: 0 9px 20px -18px #464328;
+}
+.rail-ticket h2 {
+  font: 400 clamp(39px, 4vw, 62px)/0.98 var(--serif);
+  letter-spacing: -0.035em;
+  margin: 17px 0 9px;
+}
+.rail-ticket > p {
+  margin: 0 0 18px;
+  line-height: 1.52;
+  color: #555c4d;
+}
+.game-mast,
+.rail-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.game-mast {
+  border-bottom: 1px solid #d3c6a9;
+  padding-bottom: 11px;
+}
+.game-mast > span:last-child {
+  font: italic 16px var(--serif);
+  color: #716a52;
+}
+.game-mast .post-eyebrow {
+  font-size: 10px;
+}
+.rail-frame {
+  overflow: hidden;
+  border: 4px double #bb9b61;
+  background: #20383e;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px #342e161a;
+}
+.rail-map {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.rail-bed,
+.rail-metal,
+.rail-sleepers,
+.rail-center,
+.train-trail {
+  fill: none;
+}
+.rail-bed {
+  stroke: #23342f;
+  stroke-width: 11;
+}
+.rail-sleepers {
+  stroke: #ac8a62;
+  stroke-width: 12;
+  stroke-dasharray: 2 5;
+}
+.rail-metal {
+  stroke: #d0c9aa;
+  stroke-width: 6;
+}
+.rail-center {
+  stroke: #394a42;
+  stroke-width: 3.4;
+}
+.rail-switch {
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+}
+.rail-switch:hover > circle:first-child,
+.rail-switch:focus-visible > circle:first-child {
+  stroke: #fff3b4;
+  stroke-width: 3;
+  fill: #64563a;
+}
+.rail-actions {
+  margin-top: 16px;
+  flex-wrap: wrap;
+  justify-content: start;
+  gap: 16px;
+}
+.hint-link,
+.practice-link {
+  border: 0;
+  background: none;
+  color: var(--cran);
+  font:
+    600 13px 'DM Sans',
+    sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.hint-link {
+  min-height: 44px;
+  padding: 0;
+}
+.practice-link {
+  padding: 0;
+  margin-top: 13px;
+}
+.rail-ticket .puzzle-status {
+  font:
+    13px/1.4 'DM Sans',
+    sans-serif;
+  color: #7b3841;
+  margin: 12px 0 0;
+}
+.puzzle-status:empty {
+  display: none;
+}
+.map-label {
+  font: 700 8px var(--mono);
+  letter-spacing: 1px;
+  fill: #fff4cb;
+  paint-order: stroke;
+  stroke: #354d44;
+  stroke-width: 2.4;
+}
+.train-trail {
+  stroke: #ffe4a1;
+  stroke-width: 2;
+  opacity: 0.92;
+  pointer-events: none;
+}
+.train-steam circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: steam-puff 1.6s linear infinite;
+}
+.rail-snow {
+  animation: map-snow 4.7s ease-in-out infinite;
+}
+@keyframes steam-puff {
+  from {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0.8;
+  }
+  to {
+    transform: translate(-19px, -8px) scale(2);
+    opacity: 0;
+  }
+}
+@keyframes map-snow {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate(-1px, 3px);
+    opacity: 0.82;
+  }
+}
+.gear-case {
+  background: radial-gradient(
+    ellipse at 43% 18%,
+    #466550,
+    #274d41 48%,
+    #152f29
+  );
+  color: #f6dfaa;
+  position: relative;
+  isolation: isolate;
+  border: 4px double #b49359;
+  border-radius: 6px;
+  box-shadow: inset 0 0 22px #0a1b18aa;
+  text-align: center;
+  padding: 15px 8px 12px;
+}
+.gear-case:before,
+.gear-case:after {
+  content: '⊕';
+  position: absolute;
+  top: 7px;
+  left: 9px;
+  color: #c6a367;
+  font: 16px Georgia;
+}
+.gear-case:after {
+  right: 9px;
+  left: auto;
+}
+.case-engraving {
+  font: 500 10px var(--mono);
+  letter-spacing: 0.28em;
+  color: #d9c594;
+}
+.gear-bank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0 8px;
+}
+.gear-column {
+  position: relative;
+  flex: 0 1 33.1%;
+  min-width: 0;
+}
+.gear-column > span,
+.gear-count {
+  font: 12px var(--mono);
+  color: #eddbb2;
+}
+.gear-count {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.gear-lamp {
+  width: 9px;
+  height: 9px;
+  margin: 0 auto 2px;
+  border-radius: 50%;
+  background: #563b2b;
+  box-shadow:
+    0 0 0 2px #ad8c59,
+    inset 0 1px 2px #231c12;
+}
+.gear-lamp.aligned {
+  background: #ffec9b;
+  box-shadow:
+    0 0 0 2px #ba9b66,
+    0 0 12px 3px #ffd78099;
+}
+.gear-marker {
+  display: block;
+  margin: 5px auto -2px;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 7px solid #fbe4ae;
+}
+.gear-button {
+  display: block;
+  border: 0;
+  padding: 0;
+  margin: 0 auto;
+  width: 100%;
+  border-radius: 50%;
+  background: none;
+  touch-action: none;
+  cursor: grab;
+  filter: drop-shadow(1px 3px 2px #121b17aa);
+}
+.gear-button:active {
+  cursor: grabbing;
+}
+.gear-button svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.turning-gear {
+  transform-origin: 70px 70px;
+  transform: rotate(var(--angle));
+  transition: transform 0.36s cubic-bezier(0.18, 0.82, 0.35, 1.12);
+}
+.all-lit {
+  border-color: #d5ad54;
+}
+.letter-sparks {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.letter-sparks i {
+  position: absolute;
+  top: 75%;
+  font-style: normal;
+  opacity: 0;
+  animation: gift-sparks 1.4s ease-out both;
+}
+.festive-letter {
+  position: relative;
+}
+.festive-letter h2 {
+  animation: gift-script 0.9s ease-out both;
+}
+@keyframes gift-sparks {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  18% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-130px) rotate(65deg) scale(0.75);
+  }
+}
+@keyframes gift-script {
+  from {
+    opacity: 0;
+    transform: translateY(11px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (min-width: 800px) {
+  .rail-chapter .rail-ticket {
+    display: grid;
+    grid-template-columns: 1.22fr 0.95fr;
+    grid-template-rows: auto auto auto auto min-content;
+    column-gap: clamp(22px, 3vw, 50px);
+    align-content: center;
+  }
+  .rail-chapter .rail-frame {
+    grid-column: 1;
+    grid-row: 1/7;
+    align-self: center;
+  }
+  .rail-chapter .rail-ticket > :not(.rail-frame) {
+    grid-column: 2;
+  }
+  .rail-chapter .game-mast {
+    align-self: end;
+  }
+  .rail-chapter .rail-ticket > p {
+    margin-bottom: 0;
+  }
+  .rail-chapter .rail-actions {
+    align-self: start;
+  }
+  .rail-chapter .puzzle-status {
+    align-self: start;
+  }
+}
+@media (max-width: 540px) {
+  .rail-ticket {
+    padding: 14px;
+  }
+  .game-mast {
+    padding-bottom: 8px;
+  }
+  .game-mast > span:last-child {
+    font-size: 14px;
+  }
+  .rail-ticket h2 {
+    margin-top: 12px;
+  }
+  .rail-ticket > p {
+    font-size: 14px;
+    margin-bottom: 13px;
+  }
+  .rail-actions {
+    gap: 11px;
+  }
+  .rail-actions .primary {
+    padding: 0 13px;
+  }
+  .rail-ticket .post-eyebrow {
+    font-size: 9px;
+  }
+  .player-layout:has(.lock-ticket) {
+    display: flex;
+    flex-direction: column;
+  }
+  .player-layout .lock-ticket {
+    width: 100%;
+    order: -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail-map *,
+  .turning-gear,
+  .letter-sparks i,
+  .festive-letter h2 {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.practice-exit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+.practice-exit a {
+  text-decoration: none;
+}
+.rail-frame {
+  position: relative;
+}
+.key-delivery {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #152d26a8;
+  animation: key-light 0.48s ease-out;
+}
+.key-ticket {
+  position: relative;
+  width: 52%;
+  max-width: 250px;
+  background: linear-gradient(105deg, #fff6dd, #ead8ad);
+  border: 4px double #af8751;
+  text-align: center;
+  box-shadow: 0 8px 22px #121d1577;
+  padding: 12px 8px;
+  color: #694925;
+  transform: rotate(-5deg);
+  animation: key-delivery 0.82s cubic-bezier(0.16, 0.84, 0.29, 1.13);
+}
+.key-ticket span,
+.key-ticket small {
+  display: block;
+  font: 10px var(--mono);
+  letter-spacing: 0.02em;
+}
+.key-ticket span {
+  text-transform: uppercase;
+}
+.key-ticket svg {
+  display: block;
+  width: 70%;
+  margin: 4px auto;
+}
+.key-ticket strong {
+  display: block;
+  font: italic clamp(24px, 3vw, 40px)/1 var(--serif);
+  color: #793142;
+}
+.key-ticket small {
+  margin-top: 7px;
+  font-size: 9px;
+}
+@keyframes key-delivery {
+  from {
+    transform: translate(60%, 15%) rotate(15deg) scale(0.48);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(-5deg);
+    opacity: 1;
+  }
+}
+@keyframes key-light {
+  from {
+    background: #152d2600;
+  }
+  to {
+    background: #152d26a8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .key-ticket,
+  .key-delivery {
+    animation: none;
+  }
+}
+.gear-column {
+  flex-basis: 36%;
+}
+.gear-column + .gear-column {
+  margin-left: -4.2%;
+}
+.player-journey:not(.has-letter) {
+  max-width: 590px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 38px) 0;
+}
+.journey-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: #635d51;
+  font-size: 13px;
+}
+.journey-header strong {
+  font-weight: 600;
+  color: var(--forest);
+}
+.journey-steps {
+  list-style: none;
+  display: flex;
+  padding: 0;
+  margin: 0 0 20px;
+  gap: 6px;
+}
+.journey-steps li {
+  flex: 1;
+  font:
+    12px 'DM Sans',
+    sans-serif;
+  border-top: 3px solid #d2c8b4;
+  padding-top: 6px;
+  color: #6b665b;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.journey-steps li[aria-current='step'] {
+  border-color: var(--cran);
+  color: var(--cran);
+  font-weight: 700;
+}
+.journey-steps li.complete {
+  border-color: #5c8067;
+  color: var(--forest);
+}
+.player-journey .rail-ticket {
+  padding: clamp(14px, 3vw, 24px);
+}
+.player-journey .rail-ticket h2 {
+  font-size: clamp(36px, 4vw, 49px);
+  margin: 0 0 9px;
+}
+.player-journey .rail-actions {
+  justify-content: space-between;
+}
+.player-journey .rail-frame {
+  max-width: 490px;
+  margin-inline: auto;
+}
+.player-journey .rail-ticket h2:focus,
+.player-journey .letter-title h2:focus {
+  outline: none;
+}
+.gear-button.next-wheel {
+  outline: 2px dashed #e8ca8a;
+  outline-offset: -4px;
+}
+.bell-loft {
+  border-radius: 5px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #4e7168, #193e36 80%);
+  position: relative;
+  padding: 0 16px 13px;
+  border: 3px double #ab9468;
+}
+.bell-beam {
+  height: 14px;
+  background: linear-gradient(#966f45, #735233 60%, #563c28);
+  border-bottom: 2px solid #c2a57c;
+}
+.bell-row {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+}
+.tower-bell,
+.tower-bell:disabled {
+  padding: 0;
+  position: relative;
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  border: 0;
+  background: transparent;
+  color: #ebd1a2;
+  opacity: 1;
+}
+.bell-rope {
+  height: 25px;
+  border-left: 3px double #ddc38e;
+}
+.bell-metal {
+  position: relative;
+  display: block;
+  transform-origin: 50% 0;
+}
+.bell-metal > svg:first-child {
+  display: block;
+  width: clamp(55px, 11vw, 89px);
+  height: auto;
+  fill: #b58b4d;
+  stroke: #f2d9a2;
+  stroke-width: 1.15;
+}
+.bell-metal .bell-emblem {
+  position: absolute;
+  left: 39%;
+  top: 37%;
+  width: 22%;
+  height: 22%;
+  stroke: #514225;
+  stroke-width: 2;
+}
+.bell-name {
+  border-radius: 16px;
+  margin-top: 8px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.tower-bell.ringing .bell-metal {
+  filter: drop-shadow(0 0 10px #ffdc88);
+  animation: bell-swing 0.45s ease-in-out;
+}
+.tower-bell.ringing .bell-metal > svg:first-child {
+  fill: #ffe49c;
+}
+.tower-bell.ringing .bell-name {
+  background: #ffedbc;
+  color: #3b3c25;
+}
+.music-beads {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  margin-top: 12px;
+}
+.music-beads i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid #d9c598;
+}
+.music-beads i.filled {
+  background: #ffdf8b;
+}
+.sr-note {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@keyframes bell-swing {
+  20% {
+    transform: rotate(11deg);
+  }
+  65% {
+    transform: rotate(-7deg);
+  }
+  90% {
+    transform: rotate(3deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tower-bell.ringing .bell-metal {
+    animation: none;
+  }
+}
