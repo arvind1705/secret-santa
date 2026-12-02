@@ -2,7 +2,9 @@
 
 ![Under the Tree — Reveal Your Secret Santa](public/og-card.jpg)
 
-An interactive, open-source **Secret Santa name draw** web app for groups of **3–30 people**—complete with tactile Christmas rituals, a synthesized Web Audio holiday sound engine, live theme switching, host-blind privacy, and free permanent hosting on **Cloudflare Workers**.
+An interactive, open-source **Secret Santa name draw** web app for groups of **3–30 people**, with tactile Christmas rituals, synthesized holiday audio, live theme switching, and a host board that tracks unwrap progress. The app runs on **Cloudflare Workers**.
+
+See the [project handoff](PROJECT_HANDOFF.md) for design decisions, release history, privacy boundaries, and operating notes.
 
 Instead of sending dry spreadsheet emails or randomizer screenshots, every participant gets a private link to light a Christmas tree, swirl a glowing snow globe, physically untie and tear open a wrapped mystery box, and claim a downloadable gold-foil **Secret Santa Gift Tag**.
 
@@ -16,9 +18,9 @@ Instead of sending dry spreadsheet emails or randomizer screenshots, every parti
   3. **Untie, Rip & Unwrap** — Slide a golden satin bow to untie the ribbon, physically scratch/tear open holly wrapping paper (measured by actual erased pixels), watch a flying Santa sleigh and glowing ornament carousel spin through the group’s names, and burst into confetti over a 3D-tilting keepsake Gift Tag.
 - **Zero-Asset Web Audio Christmas Synthesizer** — Synthesizes warm hall reverb, orchestral celesta chimes, double-shake brass sleigh bells, wrapping-paper crinkle foley, and polyphonic holiday fanfares directly in the browser (no external MP3s, instant playback, mute toggle included).
 - **Live Christmas Theme Switcher** — Switch anytime between **Santa Red** (default), **Pine Eve**, and **Winter Frost**, with falling snow, rising embers, pointer stardust trail, and full `prefers-reduced-motion` support.
-- **Host-Blind Privacy & Cryptographic Randomness**
+- **Private Invites & Cryptographic Randomness**
   - Pairings are generated once on the server using `crypto.getRandomValues` rejection sampling + Fisher-Yates shuffle into a uniform random derangement (nobody ever draws themselves; every player gives 1 and receives 1).
-  - The **Host Draft Board** shows only whether each player has revealed their match (`X / N unwrapped`) and lights up a live Christmas tree—pairings and wish-list hints are never sent to the host.
+  - The **Host Draft Board** shows invitations and unwrap progress and lights up a live Christmas tree. Its response excludes pairings and wish-list hints. Anyone with a player's personal link can use it to open that player's gift tag.
 - **Persistent Links & Wish-List Hints** — Backed by SQLite Durable Objects. Players resume between steps, revisit their permanent Gift Tag from any device, download a PNG keepsake, share a spoiler-free reaction to the group chat, and leave a wish-list hint (with quick-idea chips) for their own Secret Santa.
 - **Dynamic Personalized Chat Previews** — The Cloudflare Worker injects personalized Open Graph tags (`🎄 <Name>, Reveal Your Secret Santa Match!`) and a 1200×630 preview banner for WhatsApp, iMessage, Slack, and Discord.
 - **Bonus Live Party Mode (10 Players)** — Includes the original synchronized 10-player shared-screen party mode with QR code joining, five paired missions, and a downloadable crew newspaper poster.
@@ -67,7 +69,7 @@ npm run build
 
 The integration test suite (`tests/heist.test.mjs`) spins up a local Worker runtime and verifies:
 - One-to-one derangement matching (zero self-assignments) and persistence across revisits
-- Strict host blindness (host view never exposes recipients, hints, or draw mappings)
+- Host view excludes recipients, hints, and draw mappings
 - Checkpoint ordering, wish-list hint updates, and live 10-player WebSocket reconnection handling
 
 ---
